@@ -1,0 +1,1 @@
+[Backend Router Placeholder](https://images.techhive.com/images/article/2017/01/netgear-orbi-back-panel-100706367-orig.jpg)
