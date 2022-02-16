@@ -35,8 +35,9 @@
     - Pertinent error messages and route back to login/sign up, respectively
     - Forms reset on leaving page
 - Sign Out limitations
-    - Search and generic suggestions are available, but prompt login on attempting to use media player, like, follow, or create playlists.
-[to top](#table-of-contents)  
+    - Search and generic suggestions are available, but prompt login on attempting to use media player, like, follow, or create playlists.  
+
+- [to top](#table-of-contents)  
 
 [Splash Reference] 
 
@@ -50,7 +51,7 @@
 - Track information (song, artist, thumbnail)
 - Volume slider and mute
 
-[to top](#table-of-contents)  
+- [to top](#table-of-contents)  
 [Media Player Reference]  
 [React Web Media Player](https://react-web-media-player.herokuapp.com/)
 
@@ -65,7 +66,7 @@
     - *Artists*: tiled selections of recently played artists
     - *Albums*: tiled selections of recently played albums
 
-[to top](#table-of-contents)  
+- [to top](#table-of-contents)  
 
 ## 5. Follow Artists and Playlists
 *1 day*
@@ -76,7 +77,7 @@
 - *Playlists*
     - Followed/created list always displayed on left-lower nav 
     - Pages dynamically display follow/following button for non-user playlists 
-[to top](#table-of-contents)  
+- [to top](#table-of-contents)  
 
 
 ## 6. Playlist CRUD
@@ -85,19 +86,19 @@
 - Playlist name and avatar form
 - Search function to add directly to playlist
 - Option to add to existing/create new playlist on all tracks
-[to top](#table-of-contents)   
+- [to top](#table-of-contents)   
 
 ## 7. Search and Suggestions
 *2 days*
 - Search the entirety of all musical existence
 - Return suspiciously psychic results
 - Landing page will musically develop the user on a journey to their best selves
-[to top](#table-of-contents)  
+- [to top](#table-of-contents)  
 
 ## 8. Production README 
 *0.5 days*
 - Table of Contents 
-[to top](#table-of-contents)  
+- [to top](#table-of-contents)  
 
 ## 9. Bonus Features
 - Friend activity
@@ -106,6 +107,6 @@
 - Media player full-screen player
 - Artist page 'Fans also like'
 - Play button styling to scroll with respective pages
-[to top](#table-of-contents)  
+- [to top](#table-of-contents)  
 
 ---
