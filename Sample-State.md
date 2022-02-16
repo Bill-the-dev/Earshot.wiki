@@ -1,2 +1,1 @@
-Placeholder Sample: 
-The Costco sample people know you're not going to buy it.
+[Placeholder Sample](https://pics.me.me/thumb_me-going-back-for-another-free-chicken-wing-sample-at-52385126.png)
