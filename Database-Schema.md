@@ -30,6 +30,8 @@
 | `name`          | string        | null: false, unique, index |
 | `genre_id`      | integer       | null: false, foreign key   |
 | `artist_avatar` | text          | null: false                |
+| `created_at`    | datetime      | null: false                |
+| `updated_at`    | datetime      | null: false                |
 |                 |               |                            |
 |                 |               |                            |
 
@@ -79,6 +81,8 @@
 | `playlist_art`  | text          | null: false                |
 | `user_id`       | integer       | null: false, foreign key   |
 | `genre_id`      | integer       | null: false, foreign key   |
+| `created_at`    | datetime      | null: false                |
+| `updated_at`    | datetime      | null: false                |
 |                 |               |                            |
 |                 |               |                            |
 
