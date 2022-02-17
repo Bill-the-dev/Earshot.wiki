@@ -1,1 +1,1 @@
-[Placeholder Sample](https://pics.me.me/thumb_me-going-back-for-another-free-chicken-wing-sample-at-52385126.png)
+[Placeholder Sample](https://www.ezilon.com/maps/images/usa/colorado_simple.gif)
