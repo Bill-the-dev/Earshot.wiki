@@ -1,29 +1,40 @@
-[Backend Router Placeholder](https://images.techhive.com/images/article/2017/01/netgear-orbi-back-panel-100706367-orig.jpg)
-
-
-
-
-(reference)
 
 ## HTML 
 * `GET /` - `StaticPagesController#root`
 
 ## API Endpoints 
 ### `users`
-*`GET /api/users` - returns the user information fo displayed chirps and for the User Search feature
-*`POST /api/users` - sign up
+*`GET /api/users` - (logged in) returns the user to the 'home' page that shows recently played playlists/artists/songs
+*`POST /api/users` - sign up new user
 
 ### `session`
-*`POST /api/session` - log in
-*`DELETE /api/session` -log out
+*`POST /api/session` - log in session
+*`DELETE /api/session` -log out session
 
-### `chirps`
-*`GET /api/chirps` - returns relevant chirps(filtered by `data`/`params`)
-*`GET /api/chirps/:id` - returns specific chirp
-*`POST /api/chirps` - create chirp
-*`PATCH /api/chirps/:id` - edit chirp
-*`DELETE /api/chirps/:id` - delete chirp
+### `song`
+*`GET /api/songs/:id` - return specified song
 
-### `likes`
+### `album`
+*`GET /api/albums/:id` - return specified album
+
+### `artist`
+*`GET /api/artist/:id` - return specified artist
+*`GET /api/artist/:id/albums` - return specified artist albums
+
+### `playlist`
+*`GET /api/playlists` - returns all playlists
+*`GET /api/playlists/:id` - returns specific playlist
+*`POST /api/playlists` - create new playlist (user)
+*`PATCH /api/playlists/:id` - edit playlist (user)
+*`DELETE /api/playlists/:id` - delete playlist (user)
+
+
+
+Notes: 
+- I would like to talk through db schema and backend routes to ensure I am on the right track.  
+- Specifically, the structure of has_many/belongs_to and the relationship to routes 
+
+Do I need a 'likes' and 'follows' structure as a db table?
+`likes`
 *`POST /api/likes` - like a chirp
 *`DELETE /api/likes/:id` - unlike a chirp
