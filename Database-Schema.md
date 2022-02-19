@@ -1,3 +1,4 @@
+
 ## `users` 
 
 | **column name**   | **data type** | **detail**                    |
@@ -5,21 +6,41 @@
 | `id`              | integer       | null: false, primary key      |
 | `username`        | string        | null: false, unique, index    |
 | `email`           | string        | null: false, unique, index    |
-| `name`            | string        |                               |
-| `dob`             | date          |                               |
 | `avatar`          | text          |                               |
 | `password_digest` | string        | null: false                   |
-| `session_token`   | string        | null: false, unique, index    |
+| `session_token`   | string        | null: true, unique, index     |
 | `created_at`      | datetime      | null: false                   |
 | `updated_at`      | datetime      | null: false                   |
 |                   |               |                               |
 |                   |               |                               |
 
-  - `has_many` include: `songs_liked`, `albums_liked`, `artists_followed`, `playlists_followed`, `playlists`
-  - Review: 
-    - Combine `playlists_followed` and `playlists`?
-    - How are media files (art and sound) stored as external refs?
-    - `dob` overkill here? Explicit will not be included.
+  - `has_many` include: `playlists`, `likes`, `liked_songs`, 
+  - `liked_playlists`, `liked_artists`, `liked_albums` 
+
+```ruby
+  has_many :liked_songs, 
+    through: :likes,
+    source: :likeable, 
+    source_type: :Song
+  
+has many :playlists,
+    primary_key: :id,
+    foreign_key: :creator_id,
+    class_name: :Playlist
+```
+
+## `genres`
+
+| **column name** | **data type** | **detail**                 |
+|-----------------|---------------|----------------------------|
+| `id`            | integer       | null: false, primary key   |
+| `name`          | string        | null: false, unique, index |
+| `created_at`    | datetime      | null: false                |
+| `updated_at`    | datetime      | null: false                |
+|                 |               |                            |
+|                 |               |                            |
+
+  - `has_many` include: `artists`
 
 
 ## `artists`
@@ -29,13 +50,31 @@
 | `id`            | integer       | null: false, primary key   |
 | `name`          | string        | null: false, unique, index |
 | `genre_id`      | integer       | null: false, foreign key   |
-| `artist_avatar` | text          | null: false                |
+| `avatar`        | text          | null: false                |
 | `created_at`    | datetime      | null: false                |
 | `updated_at`    | datetime      | null: false                |
 |                 |               |                            |
 |                 |               |                            |
 
-  - `has_many` include: `albums`, `songs`, `user_follows`
+  - `has_many` include: `albums`
+  - `belongs_to` include: `genre`
+
+
+## `albums`
+
+| **column name** | **data type** | **detail**                      |
+|-----------------|---------------|---------------------------------|
+| `id`            | integer       | null: false, primary key        |
+| `name`          | string        | null: false, unique, index      |
+| `artist_id`     | integer       | null: false, index, foreign key |
+| `album_art`     | text          | null: false                     |
+| `created_at`    | datetime      | null: false                     |
+| `updated_at`    | datetime      | null: false                     |
+|                 |               |                                 |
+|                 |               |                                 |
+
+  - `has_many` include: `songs` 
+  - `belongs_to` include: `artist`
 
 
 
@@ -45,31 +84,20 @@
 |-----------------|---------------|---------------------------------|
 | `id`            | integer       | null: false, primary key        |
 | `title`         | string        | null: false, index              |
-| `artist_id`     | string        | null: false, index, foreign key |
+| `album_id`      | string        | null: false, index, foreign key |
+| `media_url`     | string        | null: false                     |
 | `created_at`    | datetime      | null: false                     |
 | `updated_at`    | datetime      | null: false                     |
 |                 |               |                                 |
 |                 |               |                                 |
 
-  - `has_many` include: `user_likes`
-  - `belongs_to` include: `album`, `artist`, `playlist` 
+  - `has_many` include: 
+  - `belongs_to` include: `album` 
 
+  - if stored internally, activeStorage, add column `media`  
+  - if stored externally, add column `media_url` 
+  - https://github.com/souporserious/react-media-player 
 
-## `albums`
-
-| **column name** | **data type** | **detail**                      |
-|-----------------|---------------|---------------------------------|
-| `id`            | integer       | null: false, primary key        |
-| `album_name`    | string        | null: false, unique, index      |
-| `artist_id`     | integer       | null: false, index, foreign key |
-| `album_art`     | text          | null: false                     |
-| `created_at`    | datetime      | null: false                     |
-| `updated_at`    | datetime      | null: false                     |
-|                 |               |                                 |
-|                 |               |                                 |
-
-- `has_many` include: `songs`, `user_likes`
-- `belongs_to` include: `artist`
 
 
 ## `playlists`
@@ -78,28 +106,56 @@
 |-----------------|---------------|----------------------------|
 | `id`            | integer       | null: false, primary key   |
 | `title`         | string        | null: false, unique, index |
-| `playlist_art`  | text          | null: false                |
-| `user_id`       | integer       | null: false, foreign key   |
-| `genre_id`      | integer       | null: false, foreign key   |
+| `art`           | text          | null: false                |
+| `creator_id`    | integer       | null: false, foreign key   |
 | `created_at`    | datetime      | null: false                |
 | `updated_at`    | datetime      | null: false                |
 |                 |               |                            |
 |                 |               |                            |
 
-`has_many` include: `songs`,  
-`belongs_to` include: `user`, `user_follows`
+  - `has_many` include: `playlists_songs` 
+  - `belongs_to` include: `creator -> user`
+  - `has_many :songs, through: :playlists_songs`
 
-
-## `genres`
+## `playlists_songs`
 
 | **column name** | **data type** | **detail**                 |
 |-----------------|---------------|----------------------------|
 | `id`            | integer       | null: false, primary key   |
-| `genre`         | string        | null: false, unique, index |
+| `playlist_id`   | integer       | null: false, foreign key   |
+| `song_id`       | integer       | null: false, foreign_key   |
 | `created_at`    | datetime      | null: false                |
 | `updated_at`    | datetime      | null: false                |
-|                 |               |                            |
-|                 |               |                            |
 
-`has_many` include: 
-`belongs_to` include:
+  - `belongs_to` include: `playlists`, `songs`
+
+
+```ruby
+Playlist.find(1).songs
+```
+
+```sql
+SELECT * FROM songs
+  INNER JOIN playlists_songs ON playlists_songs.song_id = songs.id
+  where playlists_songs.playlist_id = 1
+```
+
+## Likes 
+
+| **column name** | **data type** | **detail**                 |
+|-----------------|---------------|----------------------------|
+| `id`            | integer       | null: false, primary key   |
+| `user_id`       | integer       | null: false, foreign key   |
+| `likeable_id`   | integer       | null: false, foreign_key   |
+| `likeable_type` | string        | null: false                |
+| `created_at`    | datetime      | null: false                |
+| `updated_at`    | datetime      | null: false                |
+
+  - `belongs_to` include: `user`, `likeable` 
+
+Model: 
+`belongs_to :likeable, polymorphic: true`
+
+
+[Poly Docs](https://guides.rubyonrails.org/association_basics.html#polymorphic-associations)
+ 
