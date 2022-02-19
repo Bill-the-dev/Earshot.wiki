@@ -18,7 +18,7 @@
   - `liked_playlists`, `liked_artists`, `liked_albums` 
 
 ```ruby
-  has_many :liked_songs, 
+has_many :liked_songs, 
     through: :likes,
     source: :likeable, 
     source_type: :Song
