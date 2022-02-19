@@ -1,6 +1,6 @@
 # MVP List 
 
-[Earshot] is a clone of Spotify, a digital music and podcast app.  At its core, Spotify is a media library and player.  Users can create playlists, like songs, and follow artists and content creators.  
+[Earshot] is a clone of Spotify, a digital music app.  At its core, Spotify is a media library and player.  Users can create playlists, like songs, and follow artists.  
 
 ---
 
@@ -18,6 +18,16 @@
 
 ---
 
+P0
+Songs, Logging in, media player
+
+P1 
+Library, search, playlists
+
+- Simplify follows/likes into only likes
+- No podcasts 
+- Suggestions may be P2 (priority 2)
+
 ## 1. Hosting (Heroku)
 *0.5 Days*
 
@@ -29,11 +39,11 @@
     - Avatar
     - Genre preferences
 - Sign In 
-    - Guest Option, full featured
+    - Guest Option, full-featured
     - Persists, log out available
 - Invalid Credentials 
     - Pertinent error messages and route back to login/sign up, respectively
-    - Forms reset on leaving page
+    - Forms reset on leaving the page
 - Sign Out limitations
     - Search and generic suggestions are available, but prompt login on attempting to use media player, like, follow, or create playlists.  
 
@@ -57,11 +67,11 @@
 
 ## 4. Likes and Library
 *2 days*
-- Liked songs and albums are added to user library
+- Liked songs and albums are added to the user library
 - Liked songs section lists all liked songs
     - Play all feature
 - Library tabs include Playlists, Podcasts, Artists, and Albums 
-    - *Playlists*: links to liked songs and displays tiled selection of recently played playlists and 'your episodes'.
+    - *Playlists*: links to liked songs and displays a tiled selection of recently played playlists and 'your episodes'.
     - *Podcasts*: links to your episodes and tiled selection of recently played podcasts
     - *Artists*: tiled selections of recently played artists
     - *Albums*: tiled selections of recently played albums
@@ -84,15 +94,13 @@
 *2 days*
 - Create playlist always displayed on left-upper nav
 - Playlist name and avatar form
-- Search function to add directly to playlist
-- Option to add to existing/create new playlist on all tracks
+- Search function to add directly to a playlist
+- Option to add to existing/create a new playlist on all tracks
 - [to top](#table-of-contents)   
 
 ## 7. Search and Suggestions
 *2 days*
-- Search the entirety of all musical existence
-- Return suspiciously psychic results
-- Landing page will musically develop the user on a journey to their best selves
+- Search Earshot library and return results in artist, album, playlist, genre
 - [to top](#table-of-contents)  
 
 ## 8. Production README 
@@ -101,6 +109,7 @@
 - [to top](#table-of-contents)  
 
 ## 9. Bonus Features
+- Suggestions
 - Friend activity
 - Media share 
 - Mobile ready
