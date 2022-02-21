@@ -75,7 +75,7 @@
       },
       4: {
         id: 4,
-        name: 'Black Puma',
+        name: 'Black Pumas',
         genre_id: 5,
         avatar: 'http://the.img/here7'        
       },
