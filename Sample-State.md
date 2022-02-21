@@ -208,7 +208,18 @@
         likeable_type: 
       }
     }
-  }
+  },
+  ui: {
+    load: true/false, 
+    modalSplash: true/false
+    }, 
+  errors: {
+    login: ['Incorrect username / password'],
+    playlistForm: ['Title / songlist can't be empty'],
+    }, 
+  session: {  }
 }
 
 ```
+
+Note: review likable, UI, errors, and session
