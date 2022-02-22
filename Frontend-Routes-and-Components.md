@@ -3,23 +3,19 @@
 - Root
   - App 
     - `NavSidebarLeft`
-      - `NavLinks`[^1] (Home, Search, Your Library, Create Playlist, Liked Songs)
-      - `Playlists`[^2]
+      - `NavLinks`* (Home, Search, Your Library, Create Playlist, Liked Songs)
+      - `Playlists`* 
     - `NavHeader`
-      - `CurrentUser`[^3]
+      - `CurrentUser`* 
     - **[ Main Component ]**
-    - `MediaPlayerFooter`[^4] 
+    - `MediaPlayerFooter`* 
 
-If logged out, display layout is similar, but content changes. Description in footnotes.
 
-[^1]: NavLinks only allow Home and Search, otherwise prompt login/signup.
-[^2]: Playlists are not displayed
-[^3]: CurrentUser is replaced with login and signup buttons
-[^4]: MediaPlayer is replaced with Footer, indicates preview and shows another signup button. 
+> *Note: If logged out, the display layout is similar, but content changes.  `NavLinks` only allow Home and Search, otherwise prompt login/signup. `Playlists` are not displayed. `CurrentUser` is replaced with login and signup buttons. `MediaPlayer` is replaced with `Footer` that indicates preview and shows another signup button. 
 
 ---
 
-The following routes will be defined in the `App` Component, and will render the components as the **[Main Component]** above. 
+The following routes will be defined in the `App` Component and will render the components as the **[Main Component]** above. 
 
 ## Not logged In / Signed Up:
 
