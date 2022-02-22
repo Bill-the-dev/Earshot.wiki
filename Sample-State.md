@@ -1,6 +1,6 @@
 [Placeholder Sample](https://www.ezilon.com/maps/images/usa/colorado_simple.gif)
 
-```
+```JS
 
 {
   entities: {
