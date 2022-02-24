@@ -61,6 +61,7 @@ The following routes will be defined in the `App` Component and will render the 
       - `AlbumTiles` displays user-liked albums and 'Earshot Suggests'
 _TBD: library separate pages? `/library/playlists`, etc_
 
+
 ### Create Playlist
 - `/newplaylist`
   - `NavHeader` (Logo, GH/LI, Username, Log Out)
@@ -73,7 +74,25 @@ _TBD: library separate pages? `/library/playlists`, etc_
 ### Liked Songs
 - `/library/tracks` links playlist of user-liked songs
 
-### Playlists (NavSideBarLeft)
-Component lists recently played playlists in scrollable side-bar, links direct to playlist show page.
+### Playlists (NavSideBarLeft) 
+Component lists recently played playlists in scrollable side-bar, links directly to playlist show page
 - `/library/playlist/:id` 
+
+
+### Show - Artist, Album, Track, Playlist
+- `/artist/:id`
+    - `ArtistHeader` Name, Info, Avatar
+    - `ArtistInteractive` Play and Like (dynamic)
+    - `ArtistContent` List popular tracks and info, Tile albums and album art
+- `/album/:id`
+    - `AlbumHeader` Title, Info, Album Art
+    - `AlbumInteractive` Play and Like (dynamic)
+    - `AlbumContent` Track list and info
+- `/track/:id` 
+    - redirect to associated album `album/id` with track selected
+- `/playlist/:id`
+    - `PlaylistHeader` Name, Info, Album Art
+    - `PlaylistInteractive` Play, Like (dynamic), and Edit (if user-owned)
+        - `/playlist/:id/edit` redirects and populates data to `/newplaylist` and takes appropriate action (update, destroy) on submit
+    - `PlaylistContent` Track list and info
 
