@@ -65,10 +65,10 @@
 |-----------------|---------------|---------------------------------|
 | `id`            | integer       | null: false, primary key        |
 | `name`          | string        | null: false, unique, index      |
+| `year`          | integer       | null: false                     |
 | `artist_id`     | integer       | null: false, index, foreign key |
 | `created_at`    | datetime      | null: false                     |
 | `updated_at`    | datetime      | null: false                     |
-|                 |               |                                 |
 |                 |               |                                 |
 
 - `has_many` include: `songs` 
